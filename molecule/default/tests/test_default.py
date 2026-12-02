@@ -30,3 +30,16 @@ def test_archive(host):
             assert f"archive.debian.org/debian {codename}" in cmd.stdout
         else:
             assert f"archive.debian.org/debian {codename}" not in cmd.stdout
+
+
+def test_bullseye_sourcelist(host):
+    """Verify the security updates on Debian Bullseye."""
+    distribution = host.system_info.distribution
+    codename = host.system_info.codename
+
+    target_file = "/etc/apt/sources.list.d/archive.list"
+
+    if distribution == "debian" and codename == "bullseye":
+        sourcelist_file = host.file(target_file)
+        if sourcelist_file.exists and sourcelist_file.is_file:
+            assert not sourcelist_file.contains("security.debian.com")

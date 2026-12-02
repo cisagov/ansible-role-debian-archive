@@ -38,6 +38,9 @@
         'degraded' in systemctl_status.stdout
       when: ansible_service_mgr == "systemd"
 
+- name: Import prefill playbook
+  ansible.builtin.import_playbook: prefill-archive-list-on-bullseye.yml
+
 - name: Include ansible-role-debian-archive
   hosts: all
   tasks:
