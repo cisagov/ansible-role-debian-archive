@@ -61,7 +61,7 @@
             - uris:
                 - http://archive.debian.org/debian-security
               suites:
-                - "{{ ansible_distribution_release }}/updates"
+                - "{{ ansible_distribution_release }}-security"
           register: add_archive_repos
 
         - name: Update the package cache
