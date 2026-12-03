@@ -16,6 +16,6 @@
             src: archive.list
         - name: Duplicate the SourceList file for testing
           ansible.builtin.copy:
-            dest: /etc/apt/sources.list.d/archive.bak
+            dest: /etc/apt/sources.list.d/archive.list.bak
             mode: u=rw,g=r,o=r
             src: archive.list

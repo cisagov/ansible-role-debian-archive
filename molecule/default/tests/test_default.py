@@ -39,13 +39,18 @@ def test_bullseye_sourcelist(host):
     security_domain = "security.debian.org"
 
     target_file = "/etc/apt/sources.list.d/archive.list"
-    backup_file = "/etc/apt/sources.list.d/archive.bak"
+    backup_file = f"{target_file}.bak"
 
     if distribution == "debian" and codename == "bullseye":
         sourcelist_file = host.file(target_file)
         sourcelist_backup = host.file(backup_file)
-        if sourcelist_file.exists and sourcelist_file.is_file:
-            assert not sourcelist_file.contains(security_domain)
-            assert sourcelist_backup.contains(security_domain)
-            # Intentional failure for debugging
-            assert sourcelist_file.content_string == sourcelist_backup.content_string
+        assert sourcelist_file.exists
+        assert sourcelist_file.is_file
+
+        assert sourcelist_backup.exists
+        assert sourcelist_backup.is_file
+
+        assert not sourcelist_file.contains(security_domain)
+        assert sourcelist_backup.contains(security_domain)
+        # Intentional failure for debugging
+        assert sourcelist_file.content_string == sourcelist_backup.content_string
