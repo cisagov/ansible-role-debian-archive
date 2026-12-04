@@ -28,6 +28,20 @@
         - /etc/apt/sources.list
         - /etc/apt/sources.list.d/debian.sources
 
+    - name: Remove any specified repositories if present (pre-Bookworm)
+      when: ansible_distribution_release not in ["bookworm", "trixie"]
+      ansible.builtin.apt_repository:
+        filename: archive
+        repo: "{{ item }}"
+        state: absent
+      loop:
+        # This was added by v2.2.0 of this role when Debian Bullseye had not reached
+        # EOL and was still receiving security updates. Now that security updates have
+        # been moved to the Debian Archive this repository should be removed if present.
+        - >-
+          deb [check-valid-until=no] http://security.debian.org/debian-security
+          bullseye-security main
+
     - name: Add archive repositories (pre-Bookworm)
       when: ansible_distribution_release not in ["bookworm", "trixie"]
       ansible.builtin.apt_repository:
