@@ -56,5 +56,5 @@ def test_bullseye_sourcelist(host):
         assert sourcelist_backup.contains(
             security_domain
         ), f"{security_domain} not found in {sourcelist_backup.content_string}"
-        # Intentional failure for debugging
-        assert sourcelist_file.content_string == sourcelist_backup.content_string
+
+        assert sourcelist_file.content_string != sourcelist_backup.content_string
