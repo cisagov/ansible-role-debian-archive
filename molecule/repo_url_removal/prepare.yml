@@ -52,6 +52,15 @@
         mode: u=rw,g=r,o=r
         src: archive.list
 
+    - name: Duplicate the SourceList file for testing
+      when:
+        - ansible_distribution == "Debian"
+        - ansible_distribution_release == "bullseye"
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/archive.list.bak
+        mode: u=rw,g=r,o=r
+        src: archive.list
+
 - name: Include ansible-role-debian-archive
   hosts: all
   tasks:
