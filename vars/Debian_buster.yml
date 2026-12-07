@@ -1,10 +1,14 @@
 ---
-source_list_entries:
+# Entries to add
+source_list_entries_to_add:
   - deb http://archive.debian.org/debian %s main
   - deb http://archive.debian.org/debian %s-updates main
   # Buster still uses the old-style format for the security package
   # repository.
   - deb http://archive.debian.org/debian-security %s/updates main
+
+# Entries to remove
+source_list_entries_to_remove: []
 
 # The Debian releases for which we must use these archive repositories
 supported_releases:
