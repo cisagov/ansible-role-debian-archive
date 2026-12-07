@@ -31,10 +31,14 @@ def test_repo_url_removed(host, target_codename, repo_string):
 
             assert sourcelist_file.exists
             assert sourcelist_file.is_file
-            assert not sourcelist_file.contains(repo_string)
+            assert not sourcelist_file.contains(
+                repo_string
+            ), f"{sourcelist_file.content_string} contains {repo_string}"
 
             assert sourcelist_file_bak.exists
             assert sourcelist_file_bak.is_file
-            assert sourcelist_file_bak.contains(repo_string)
+            assert sourcelist_file_bak.contains(
+                repo_string
+            ), f"{sourcelist_file_bak.content_string} does not contain {repo_string}"
 
             assert sourcelist_file.content_string != sourcelist_file_bak.content_string
