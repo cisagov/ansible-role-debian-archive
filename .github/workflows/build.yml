@@ -237,6 +237,7 @@ jobs:
           - ubuntu-26-systemd
         scenario:
           - default
+          - repo_url_removal
           - update_cache
     steps:
       - name: Apply standard cisagov job preamble

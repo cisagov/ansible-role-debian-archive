@@ -28,13 +28,22 @@
         - /etc/apt/sources.list
         - /etc/apt/sources.list.d/debian.sources
 
-    - name: Add archive repositories (pre-Bookworm)
+    - name: Add archive, and remove outdated, repositories (pre-Bookworm)
       when: ansible_distribution_release not in ["bookworm", "trixie"]
-      ansible.builtin.apt_repository:
-        filename: archive
-        repo: "{{ item | format(ansible_distribution_release) }}"
-        update_cache: "{{ debian_archive_update_cache }}"
-      loop: "{{ source_list_entries }}"
+      block:
+        - name: Remove any outdated repositories
+          ansible.builtin.apt_repository:
+            filename: archive
+            repo: "{{ item }}"
+            state: absent
+          loop: "{{ source_list_entries_to_remove }}"
+
+        - name: Add archive repositories
+          ansible.builtin.apt_repository:
+            filename: archive
+            repo: "{{ item | format(ansible_distribution_release) }}"
+            update_cache: "{{ debian_archive_update_cache }}"
+          loop: "{{ source_list_entries_to_add }}"
 
     - name: Add archive repositories (Bookworm and later)
       when: ansible_distribution_release in ["bookworm", "trixie"]
@@ -61,7 +70,7 @@
             - uris:
                 - http://archive.debian.org/debian-security
               suites:
-                - "{{ ansible_distribution_release }}/updates"
+                - "{{ ansible_distribution_release }}-security"
           register: add_archive_repos
 
         - name: Update the package cache
