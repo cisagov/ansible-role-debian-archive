@@ -11,7 +11,7 @@ source_list_entries_to_add:
 # Entries to remove
 # Note that these entries are not interpolated and must be exact strings.
 source_list_entries_to_remove:
-  # This was added by v2.2.0 of this role when Debian Bullseye had not reached  EOL and
+  # This was added by v2.2.0 of this role when Debian Bullseye had not reached EOL and
   # was still receiving security updates. Now that security updates have been moved to
   # the Debian Archive this repository should be removed if present.
   - >-
